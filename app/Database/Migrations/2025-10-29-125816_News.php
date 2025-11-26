@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Database\Migrations;
+
+use CodeIgniter\Database\Migration;
+
+class News extends Migration
+{
+    public function up()
+    {
+        $this->forge->addField([
+			'id'          => [
+				'type'           => 'INT',
+				'constraint'     => 5,
+				'unsigned'       => true,
+				'auto_increment' => true
+			],
+			'title'       => [
+				'type'           => 'VARCHAR',
+				'constraint'     => '255'
+			],
+			'author'      => [
+				'type'           => 'VARCHAR',
+				'constraint'     => 100,
+				'default'        => 'John Doe',
+			],
+			'content' => [
+				'type'           => 'TEXT',
+				'null'           => true,
+			],
+			'status'      => [
+				'type'           => 'ENUM',
+				'constraint'     => ['published', 'draft'],
+				'default'        => 'draft',
+			],
+		]);
+
+		$this->forge->addKey('id', TRUE);
+
+		$this->forge->createTable('news', TRUE);
+        
+        $this->db->query("ALTER TABLE `news` ADD `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP;");
+    }
+
+    public function down()
+    {
+        $this->forge->dropTable('news', true);
+    }
+}
